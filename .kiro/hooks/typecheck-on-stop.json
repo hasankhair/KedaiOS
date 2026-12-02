@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "typecheck-on-stop",
+      "description": "Before the agent finishes, detect TypeScript errors. A failure sends the errors back to the agent.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "npx tsc --noEmit --pretty false" },
+      "timeout": 120
+    }
+  ]
+}

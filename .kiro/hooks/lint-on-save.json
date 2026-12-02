@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "lint-on-save",
+      "description": "Lint the TypeScript file the agent just saved (ESLint, zero warnings).",
+      "trigger": "PostFileSave",
+      "matcher": "src/.*\\.(ts|tsx)$",
+      "action": { "type": "command", "command": "node scripts/lint-changed.mjs" },
+      "timeout": 60
+    }
+  ]
+}

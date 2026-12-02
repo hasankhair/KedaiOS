@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-business-logic",
+      "description": "Run the Vitest suite when services, domain or data code changes (stock, money, extraction rules).",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/(services|domain|data)/",
+      "action": { "type": "command", "command": "npm test --silent" },
+      "timeout": 120
+    }
+  ]
+}
